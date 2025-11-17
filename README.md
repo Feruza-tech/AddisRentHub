@@ -1,0 +1,1 @@
+A full-featured property listing web application built with React. Includes property search, user profile management, listing views, contact details, and dynamic forms. Focused on modern UI and responsive design.
