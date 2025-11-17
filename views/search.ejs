@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Listings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/skeleton/2.0.4/skeleton.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+
+        .search-bar {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-bar form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .search-bar form input,
+        .search-bar form button {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            flex: 1;
+        }
+
+        .search-bar form button {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .search-bar form button:hover {
+            background-color: #3e8e41;
+        }
+
+        .card {
+    display: flex;
+    flex-direction: row-reverse; /* Move image to the right */
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0 20px 20px; /* Add left margin for all cards */
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card img {
+    max-width: 600px; /* Increased width */
+    max-height: 600px; /* Increased height */
+    object-fit: cover;
+    border-radius: 5px;
+    margin-left: 80px; /* Space between image and content */
+}
+
+
+.card-content {
+    flex: 1;
+    padding-left: 80px; /* Adds space to shift the text inside slightly to the right */
+}
+        .card-content h2 {
+            margin: 0;
+            color: #4caf50;
+        }
+
+        .buttons a {
+            display: inline-block;
+            margin-right: 10px;
+            padding: 10px 15px;
+            color: white;
+            background-color: #4caf50;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .buttons a:hover {
+            background-color: #3e8e41;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #4caf50;
+        }
+
+        .not-available {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Search Listings</h1>
+
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <form action="/users/property/search" method="GET">
+                <input type="number" name="bedrooms" placeholder="Number of Bedrooms (e.g., 2)">
+                <input type="number" name="min_price" placeholder="Min Price (e.g., 500)">
+                <input type="number" name="max_price" placeholder="Max Price (e.g., 1500)">
+                <select id="location" name="location">
+                  <option value="" selected>Select a subcity</option>
+                  <option value="Addis Ketema">Addis Ketema</option>
+                  <option value="Akaky Kaliti">Akaky Kaliti</option>
+                  <option value="Arada">Arada</option>
+                  <option value="Bole">Bole</option>
+                  <option value="Gulele">Gulele</option>
+                  <option value="Kirkos">Kirkos</option>
+                  <option value="Kolfe Keranio">Kolfe Keranio</option>
+                  <option value="Lideta">Lideta</option>
+                  <option value="Nifas Silk-Lafto">Nifas Silk-Lafto</option>
+                  <option value="Yeka">Yeka</option>
+                </select>
+                <select id="type" name="type">
+                    <option value="" disabled selected>Select Property Type</option>
+                    <option>Villa</option>
+                    <option>Ground +</option>
+                    <option>Apartment</option>
+                    <option>Condominium</option>
+                    <option>Townhouses</option>
+                    <option>Traditional Houses</option>
+                    <option>Shared Houses</option>
+                    <option>Furnished Apartments</option>
+                    <option>Farmhouse</option>
+                    <option>Compound Houses</option>
+                  </select>
+
+                <input type="text" name="amenities" placeholder="Amenities (comma-separated, e.g., WiFi, Parking)">
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        <!-- Listings -->
+        <% if (properties.length === 0) { %>
+            <p>No listings found for your search criteria.</p>
+        <% } else { %>
+            <% properties.forEach(property => { %>
+                <div class="card">
+                    <!-- Image -->
+                    <% if (property.image) { %>
+                        <img src="data:image/jpeg;base64,<%= property.image.toString('base64') %>" alt="Property Image">
+                    <% } else { %>
+                        <img src="/images/placeholder.jpg" alt="Placeholder Image">
+                    <% } %>
+
+                    <!-- Content -->
+                    <div class="card-content">
+                        <h2><strong>Property</strong> #<%= property.property_id %></h2>
+                        <p><strong>Location:</strong> <%= property.location %></p>
+                        <p><strong>Property Type:</strong> <%= property.type %></p>
+                        <p><strong>Description:</strong> <%= property.description %></p>
+                        <p><strong>Price:</strong> $<%= property.price %></p>
+                        <p>
+                            <strong>Status:</strong>
+                            <span class="<%= property.availability_status ? 'status' : 'not-available' %>">
+                                <%= property.availability_status ? 'Available' : 'Not Available' %>
+                            </span>
+                        </p>
+                        <p><strong>Bedrooms:</strong> <%= property.bedrooms %></p>
+                        <p><strong>Amenities:</strong> <%= property.amenities || 'N/A' %></p>
+                        <p><strong>Created At:</strong> <%= new Date(property.created_at).toLocaleDateString() %></p>
+                    </div>
+                </div>
+            <% }); %>
+        <% } %>
+    </div>
+</body>
+</html>

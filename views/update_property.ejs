@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Property</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/skeleton/2.0.4/skeleton.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 20px auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #4caf50;
+        }
+
+        form label {
+            font-weight: bold;
+            margin-top: 15px;
+            display: block;
+        }
+
+        form input, form select, form button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        form button {
+            background-color: #4caf50;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background-color: #3e8e41;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <h1>Update Property</h1>
+        <form action="/users/property/update/<%= property.property_id %>" method="POST" enctype="multipart/form-data">
+            <label for="location">Location (Subcity):</label>
+            <select id="location" name="location" required>
+              <option value="" disabled>Select a subcity</option>
+              <option value="Addis Ketema" <%= property.location === "Addis Ketema" ? "selected" : "" %>>Addis Ketema</option>
+              <option value="Akaky Kaliti" <%= property.location === "Akaky Kaliti" ? "selected" : "" %>>Akaky Kaliti</option>
+              <option value="Arada" <%= property.location === "Arada" ? "selected" : "" %>>Arada</option>
+              <option value="Bole" <%= property.location === "Bole" ? "selected" : "" %>>Bole</option>
+              <option value="Gulele" <%= property.location === "Gulele" ? "selected" : "" %>>Gulele</option>
+              <option value="Kirkos" <%= property.location === "Kirkos" ? "selected" : "" %>>Kirkos</option>
+              <option value="Kolfe Keranio" <%= property.location === "Kolfe Keranio" ? "selected" : "" %>>Kolfe Keranio</option>
+              <option value="Lideta" <%= property.location === "Lideta" ? "selected" : "" %>>Lideta</option>
+              <option value="Nifas Silk-Lafto" <%= property.location === "Nifas Silk-Lafto" ? "selected" : "" %>>Nifas Silk-Lafto</option>
+              <option value="Yeka" <%= property.location === "Yeka" ? "selected" : "" %>>Yeka</option>
+            </select>
+            <label for="type">Property Type:</label>
+            <select id="type" name="type" required>
+                <option value="Villa" <%= property.houseType === "Villa" ? "selected" : "" %>>Villa</option>
+                <option value="Ground +" <%= property.houseType === "Ground +" ? "selected" : "" %>>Ground +</option>
+                <option value="Apartment" <%= property.houseType === "Apartment" ? "selected" : "" %>>Apartment</option>
+                <option value="Condominium" <%= property.houseType === "Condominium" ? "selected" : "" %>>Condominium</option>
+                <option value="Townhouses" <%= property.houseType === "Townhouses" ? "selected" : "" %>>Townhouses</option>
+                <option value="Traditional Houses" <%= property.houseType === "Traditional Houses" ? "selected" : "" %>>Traditional Houses</option>
+                <option value="Shared Houses" <%= property.houseType === "Shared Houses" ? "selected" : "" %>>Shared Houses</option>
+                <option value="Furnished Apartments" <%= property.houseType === "Furnished Apartments" ? "selected" : "" %>>Furnished Apartments</option>
+                <option value="Farmhouses" <%= property.houseType === "Farmhouses" ? "selected" : "" %>>Farmhouses</option>
+                <option value="Compound Houses" <%= property.houseType === "Compound Houses" ? "selected" : "" %>>Compound Houses</option>
+                
+              </select>
+            <label for="description">Description:</label>
+            <input type="text" id="description" name="description" value="<%= property.description || '' %>" required>
+
+            <label for="price">Price:</label>
+            <input type="number" id="price" name="price" value="<%= property.price || '' %>" required>
+
+            <label for="availability_status">Availability:</label>
+            <select id="availability_status" name="availability_status">
+                <option value="true" <%= property.availability_status ? 'selected' : '' %>>Available</option>
+                <option value="false" <%= !property.availability_status ? 'selected' : '' %>>Not Available</option>
+            </select>
+
+            <label for="bedrooms">Bedrooms:</label>
+            <input type="number" id="bedrooms" name="bedrooms" value="<%= property.bedrooms || '' %>" min="0">
+
+            <label for="amenities">Amenities (comma-separated):</label>
+            <input type="text" id="amenities" name="amenities" value="<%= property.amenities || '' %>">
+            <label for="image">Image:</label>
+          <input type="file" id="image" name="image" accept="image/*" onchange="previewImage(event)">
+
+
+            <button type="submit">Update Property</button>
+        </form>
+    </div>
+</body>
+</html>

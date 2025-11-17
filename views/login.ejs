@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Login | AddisRentHub</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/skeleton/2.0.4/skeleton.css"
+    />
+    <style>
+      body {
+        font-family: 'Arial', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f8f9fa;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      header {
+        background: linear-gradient(to right, #4caf50, #3e8e41);
+        color: white;
+        padding: 2rem;
+        text-align: center;
+      }
+
+      header h1 {
+        font-size: 3rem; 
+        margin: 0;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+      }
+
+      main {
+        flex: 1; 
+        text-align: center;
+        margin: 2rem auto;
+        padding: 1rem;
+        max-width: 400px;
+      }
+
+      main ul {
+        list-style-type: none;
+        padding: 0;
+        margin-bottom: 1.5rem;
+        color: red;
+      }
+
+      main li {
+        font-size: 1.2rem;
+        margin: 0.5rem 0;
+      }
+
+      main form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      main input[type="email"],
+      main input[type="password"] {
+        padding: 1rem;
+        font-size: 1.2rem;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      main input[type="submit"] {
+        padding: 1rem;
+        font-size: 1.2rem;
+        color: white;
+        background-color: #4caf50;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+      }
+
+      main input[type="submit"]:hover {
+        background-color: #3e8e41;
+        transform: translateY(-2px);
+      }
+
+      main a {
+        display: inline-block;
+        margin-top: 1rem;
+        font-size: 1.1rem;
+        text-decoration: none;
+        color: #4caf50;
+        transition: color 0.3s ease;
+      }
+
+      main a:hover {
+        color: #3e8e41;
+      }
+
+      footer {
+        text-align: center;
+        padding: 1rem;
+        background-color: #f1f1f1;
+        color: #666;
+      }
+
+      footer p {
+        margin: 0;
+        font-size: 1.1rem;
+      }
+
+      footer p:hover {
+        color: #4caf50;
+      }
+    </style>
+  </head>
+  <body>
+    
+    <header>
+      <h1>Login to AddisRentHub</h1>
+    </header>
+
+    <main>
+      <ul>
+        <% if (typeof errors != 'undefined') { %>
+        <% errors.forEach((error) => { %>
+        <li><%= error.message %></li>
+        <% }) %>
+        <% } %>
+      </ul>
+
+      <ul>
+        <% if (messages.success_msg) { %>
+        <li style="color: green;"><%= messages.success_msg %></li>
+        <% } %>
+      </ul>
+
+      <ul>
+        <% if (messages.error) { %>
+        <li><%= messages.error %></li>
+        <% } %>
+      </ul>
+
+      <form action="/users/login" method="POST">
+        <div>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+          />
+        </div>
+        <div>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+        <div>
+          <input type="submit" value="Login" />
+        </div>
+      </form>
+
+      <a href="/users/register">Don't have an account? Register here</a>
+    </main>
+
+    <footer>
+      <p>© 2025 AddisRentHub. All rights reserved.</p>
+    </footer>
+  </body>
+</html> 

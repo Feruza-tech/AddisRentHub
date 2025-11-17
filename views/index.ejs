@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to AddisRentHub</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/skeleton/2.0.4/skeleton.css"
+  />
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f9fa;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    nav {
+      background-color: #4caf50;
+      padding: 1rem 0;
+      text-align: center;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    nav ul li {
+      display: inline;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 1.9rem;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #f1f1f1;
+    }
+
+    header {
+      background: linear-gradient(to right, #4caf50, #3e8e41);
+      color: white;
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;  ``
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    header h1:hover {
+      transform: scale(1.05);
+    }
+
+    header p {
+      font-size: 1.5rem;
+      margin: 0;
+    }
+
+main {
+  text-align: center;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  max-width: 800px;
+  flex: 1;
+}
+
+main h2 {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+  color: #4caf50;
+  font-family: 'Georgia', serif;
+}
+
+main p {
+  font-size: 1.8rem; 
+  line-height: 2; 
+  color: #3e8e41;
+  font-family: 'Verdana', sans-serif;
+  margin-bottom: 3rem; 
+}
+
+.button-container {
+  display: flex;
+  justify-content: center;
+}
+
+.button {
+  display: inline-block;
+  padding: 1rem 2rem;
+  font-size: 1.4rem; 
+  font-family: 'Arial', sans-serif;
+  color: white;
+  background-color: #4caf50;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.button:hover {
+  background-color: #3e8e41;
+  transform: translateY(-3px);
+}
+
+.button-container {
+  margin-top: 3rem; 
+}
+
+
+    footer {
+      text-align: center;
+      padding: 1rem 0;
+      background-color: #f1f1f1;
+      color: #666;
+      width: 100%;
+    }
+
+    footer p {
+      font-size: 1.1rem;
+      margin: 0;
+      transition: color 0.3s ease;
+    }
+
+    footer p:hover {
+      color: #4caf50;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="/">Home</a></li>
+    
+    </ul>
+  </nav>
+  <header>
+    <h1>Welcome to AddisRentHub</h1>
+    <p>Your trusted platform for finding rental properties in Addis Ababa</p>
+  </header>
+  <main>
+    <h2>Find Your Dream Home Today</h2>
+    <p>
+      Whether you're a renter looking for the perfect home or a property owner
+      wanting to list your property, AddisRentHub is here to connect you with
+      trusted opportunities.
+    </p>
+    <% if (typeof message !== 'undefined') { %>
+    <p><%= message %></p>
+    <% } %>
+
+    <a href="/users/login" class="button">Get Started</a>
+  </main>
+  <footer>
+    <p>© 2025 AddisRentHub. All rights reserved.</p>
+  </footer>
+</body>
+</html>

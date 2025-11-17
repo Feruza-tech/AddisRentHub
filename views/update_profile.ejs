@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/skeleton/2.0.4/skeleton.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 20px auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #4caf50;
+            text-align: center;
+        }
+
+        form label {
+            font-weight: bold;
+            margin-top: 15px;
+            display: block;
+        }
+
+        form input, form button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        form button {
+            background-color: #4caf50;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background-color: #3e8e41;
+        }
+
+        .error-list {
+            list-style-type: none;
+            padding: 0;
+            color: red;
+            font-size: 14px;
+        }
+
+        .success-message {
+            color: green;
+            font-size: 16px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Update Profile</h1>
+
+        <!-- Flash Messages -->
+        <% if (typeof errors !== "undefined" && errors.length > 0) { %>
+            <ul class="error-list">
+                <% errors.forEach(error => { %>
+                    <li><%= error.message %></li>
+                <% }) %>
+            </ul>
+        <% } %>
+
+        <% if (typeof success_msg !== "undefined") { %>
+            <p class="success-message"><%= success_msg %></p>
+        <% } %>
+
+        <% if (typeof error_msg !== "undefined") { %>
+            <p class="error-message"><%= error_msg %></p>
+        <% } %>
+
+        <form action="/users/update_profile" method="POST">
+            <!-- Name Fields -->
+            <label for="first_name">First Name:</label>
+            <input type="text" id="first_name" name="first_name" value="<%= user.first_name %>">
+
+            <label for="last_name">Last Name:</label>
+            <input type="text" id="last_name" name="last_name" value="<%= user.last_name %>">
+
+            <!-- Contact Fields -->
+            <label for="phone_number">Phone Number:</label>
+            <input type="text" id="phone_number" name="phone_number" value="<%= user.phone_number %>">
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" value="<%= user.email %>">
+
+            <!-- Password Update Fields -->
+            <label for="new_password">New Password:</label>
+            <input type="password" id="new_password" name="new_password" placeholder="Leave blank to keep current password">
+
+            <label for="confirm_new_password">Confirm New Password:</label>
+            <input type="password" id="confirm_new_password" name="confirm_new_password" placeholder="Leave blank to keep current password">
+
+            <button type="submit">Update Profile</button>
+            
+        </form>
+    </div>
+</body>
+</html>

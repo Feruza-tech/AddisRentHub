@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Property</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/skeleton/2.0.4/skeleton.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #4caf50;
+        }
+
+        form label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            margin-top: 15px;
+        }
+
+        form input, form select, form button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        form input:focus, form select:focus {
+            border-color: #4caf50;
+            outline: none;
+        }
+
+        form button {
+            background-color: #4caf50;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background-color 0.3s ease;
+        }
+        form button a{
+            background-color: #4caf50;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background-color 0.3s ease;
+        }
+
+        form button:hover {
+            background-color: #3e8e41;
+        }
+
+        .error-list {
+            list-style-type: none;
+            padding: 0;
+            color: red;
+            font-size: 14px;
+        }
+
+        .error-list li {
+            margin-bottom: 5px;
+        }
+
+        .success-message {
+            color: green;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .image-upload-preview {
+            margin-top: 10px;
+        }
+
+        .image-upload-preview img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <h1>Add Property</h1>
+
+        <!-- Error Messages -->
+        <% if (typeof errors !== 'undefined') { %>
+          <ul class="error-list">
+            <% errors.forEach(error => { %>
+              <li><%= error.message %></li>
+            <% }); %>
+          </ul>
+        <% } %>
+
+        <!-- Success Message -->
+        <% if (typeof success_msg !== 'undefined') { %>
+          <p class="success-message"><%= success_msg %></p>
+        <% } %>
+
+        <!-- Form -->
+        <form action="/users/property/add" method="POST" enctype="multipart/form-data">
+          <label for="location">Subcity:</label>
+          <select id="location" name="location" required>
+            <option value="" disabled selected>Select a subcity</option>
+            <option value="Addis Ketema">Addis Ketema</option>
+            <option value="Akaky Kaliti">Akaky Kaliti</option>
+            <option value="Arada">Arada</option>
+            <option value="Bole">Bole</option>
+            <option value="Gulele">Gulele</option>
+            <option value="Kirkos">Kirkos</option>
+            <option value="Kolfe Keranio">Kolfe Keranio</option>
+            <option value="Lideta">Lideta</option>
+            <option value="Nifas Silk-Lafto">Nifas Silk-Lafto</option>
+            <option value="Yeka">Yeka</option>
+          </select>
+          <label for="type">Property Type:</label>
+          <select id="type" name="type" required>
+            <option value="" disabled selected>Select House Type</option>
+            <option>Villa</option>
+            <option>Ground +</option>
+            <option>Apartment</option>
+            <option>Condominium</option>
+            <option>Townhouses</option>
+            <option>Traditional Houses</option>
+            <option>Shared Houses</option>
+            <option>Furnished Apartments</option>
+            <option>Farmhouse</option>
+            <option>Compound Houses</option>
+          </select>
+          
+
+          <label for="description">Description:</label>
+          <input type="text" id="description" name="description" placeholder="Enter a brief description" required>
+
+          <label for="price">Price:</label>
+          <input type="number" id="price" name="price" placeholder="Enter the price (e.g., 1500)" required>
+
+          <label for="availability_status">Availability:</label>
+          <select id="availability_status" name="availability_status">
+            <option value="true">Available</option>
+            <option value="false">Not Available</option>
+          </select>
+
+          <label for="bedrooms">Bedrooms:</label>
+          <input type="number" id="bedrooms" name="bedrooms" placeholder="Enter the number of bedrooms" min="0">
+
+          <label for="amenities">Amenities (comma-separated):</label>
+          <input type="text" id="amenities" name="amenities" placeholder="e.g., WiFi, Parking, Gym">
+
+          <label for="image">Image:</label>
+          <input type="file" id="image" name="image" accept="image/*" onchange="previewImage(event)">
+
+          <!-- Image Preview -->
+          <div class="image-upload-preview" id="imagePreview"></div>
+
+          <button type="submit">Add Property</button>
+          <button><a href="/users/dashboard">Back</a></button>
+        </form>
+    </div>
+
+    <script>
+        // JavaScript for Image Preview
+        function previewImage(event) {
+            const file = event.target.files[0];
+            const previewContainer = document.getElementById('imagePreview');
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewContainer.innerHTML = `<img src="${e.target.result}" alt="Image Preview">`;
+                };
+                reader.readAsDataURL(file);
+            } else {
+                previewContainer.innerHTML = '';
+            }
+        }
+    </script>
+</body>
+</html>
